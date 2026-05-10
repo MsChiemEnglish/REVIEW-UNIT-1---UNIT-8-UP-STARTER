@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everybody Up Starter - English Fun Review</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- React & ReactDOM (Development version for CDN, production for real app) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            /* Colors */
+            --dark-blue: #1E3A8A;
+            --soft-blue: #DBEAFE;
+            --dark-yellow: #D97706;
+            --soft-yellow: #FEF3C7;
+            --dark-pink: #BE185D;
+            --soft-pink: #FCE7F3;
+            --white: #FFFFFF;
+            --text-main: #334155;
+            --bg-body: #F8FAFC;
+            --success: #10B981;
+            --error: #EF4444;
+
+            /* Fonts */
+            --font-title: 'Baloo 2', cursive;
+            --font-body: 'Nunito', sans-serif;
+            --font-ui: 'Quicksand', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgb(254, 243, 199) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgb(252, 231, 243) 0%, transparent 20%),
+                              radial-gradient(circle at 50% 50%, rgb(219, 234, 254) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .text-center { text-align: center; }
+        
+        .title-main {
+            font-family: var(--font-title);
+            color: var(--dark-blue);
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 0px var(--soft-blue);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-family: var(--font-title);
+            color: var(--dark-pink);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary { background-color: var(--dark-blue); color: white; }
+        .btn-secondary { background-color: var(--dark-yellow); color: white; }
+        .btn-accent { background-color: var(--dark-pink); color: white; }
+        .btn-success { background-color: var(--success); color: white; }
+        
+        .btn-icon-small {
+            padding: 8px 16px;
+            font-size: 1rem;
+            border-radius: 15px;
+        }
+
+        .btn-massive {
+            font-size: 1.8rem;
+            padding: 20px 40px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--dark-pink), #e11d48);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: var(--soft-blue);
+        }
+
+        /* Grids */
+        .grid-home {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Emojis */
+        .emoji-huge { font-size: 5rem; margin-bottom: 15px; }
+        .emoji-large { font-size: 4rem; margin-bottom: 10px; }
+        .emoji-med { font-size: 2.5rem; }
+
+        /* Typography */
+        .text-en {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--dark-blue);
+            margin-bottom: 5px;
+            line-height: 1.1;
+        }
+        .text-vi {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            color: #64748B;
+            margin-bottom: 15px;
+        }
+
+        /* Specific Components */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0 30px 0;
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            color: var(--dark-yellow);
+            font-size: 2.5rem;
+            margin: 40px 0 20px 0;
+            border-bottom: 3px dashed var(--soft-yellow);
+            display: inline-block;
+        }
+
+        /* Recording Animation */
+        .recording-glow {
+            animation: pinkGlow 1.5s infinite alternate;
+            border-color: var(--dark-pink);
+        }
+
+        .feedback-toast {
+            margin-top: 10px;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            animation: popIn 0.3s ease-out;
+            width: 100%;
+        }
+        .toast-success {
+            background-color: var(--soft-pink);
+            color: var(--dark-pink);
+        }
+        .toast-error {
+            background-color: #FEE2E2;
+            color: var(--error);
+        }
+
+        /* Quiz UI */
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background-color: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--dark-blue);
+            transition: width 0.3s ease;
+        }
+
+        .quiz-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .question-text {
+            font-size: 2rem;
+            font-family: var(--font-title);
+            color: var(--dark-blue);
+            margin: 20px 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background-color: white;
+            border: 2px solid var(--soft-blue);
+            color: var(--text-main);
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 15px;
+        }
+        .option-btn:hover { background-color: var(--soft-blue); }
+        .option-btn.selected { background-color: var(--dark-blue); color: white; border-color: var(--dark-blue); }
+
+        .input-box {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            font-size: 1.5rem;
+            border: 3px solid var(--soft-blue);
+            border-radius: 15px;
+            text-align: center;
+            font-family: var(--font-body);
+            outline: none;
+        }
+        .input-box:focus { border-color: var(--dark-blue); }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes pinkGlow {
+            0% { box-shadow: 0 0 5px var(--dark-pink); }
+            100% { box-shadow: 0 0 20px var(--dark-pink), inset 0 0 10px var(--soft-pink); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title-main { font-size: 2.5rem; }
+            .subtitle { font-size: 1.4rem; }
+            .options-grid { grid-template-columns: 1fr; }
+            .btn-massive { font-size: 1.4rem; padding: 15px 30px; }
+            .text-en { font-size: 1.6rem; }
+            .container { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // ==========================================
+        // 1. DATA DEFINITION
+        // ==========================================
+        const unitsData = [
+            {
+                id: 1, title: "Art Class", icon: "🎨",
+                vocab: [
+                    { word: "paper", meaning: "giấy", image: "📄" },
+                    { word: "glue", meaning: "keo dán", image: "🧴" },
+                    { word: "scissors", meaning: "kéo", image: "✂️" },
+                    { word: "paint", meaning: "màu vẽ", image: "🎨" },
+                    { word: "pencil", meaning: "bút chì", image: "✏️" },
+                    { word: "pen", meaning: "bút mực", image: "🖊️" },
+                    { word: "crayon", meaning: "bút sáp màu", image: "🖍️" },
+                    { word: "marker", meaning: "bút lông", image: "🖍️" }
+                ],
+                sentences: [
+                    { text: "I have paper.", meaning: "Em có giấy.", image: "👧📄" },
+                    { text: "What do you have?", meaning: "Bạn có cái gì?", image: "❓👦" },
+                    { text: "I have a pencil.", meaning: "Em có một chiếc bút chì.", image: "👧✏️" }
+                ]
+            },
+            {
+                id: 2, title: "Let’s Play", icon: "🧸",
+                vocab: [
+                    { word: "balloon", meaning: "bóng bay", image: "🎈" },
+                    { word: "ball", meaning: "quả bóng", image: "⚽" },
+                    { word: "doll", meaning: "búp bê", image: "🧸" },
+                    { word: "yo-yo", meaning: "con quay yo-yo", image: "🪀" },
+                    { word: "train", meaning: "tàu hỏa", image: "🚂" },
+                    { word: "boat", meaning: "thuyền", image: "⛵" },
+                    { word: "jet", meaning: "máy bay phản lực", image: "✈️" },
+                    { word: "car", meaning: "ô tô", image: "🚗" }
+                ],
+                sentences: [
+                    { text: "What is it?", meaning: "Nó là cái gì?", image: "❓" },
+                    { text: "It’s a train.", meaning: "Đó là một đoàn tàu.", image: "🚂" },
+                    { text: "It’s a balloon.", meaning: "Đó là một quả bóng bay.", image: "🎈" }
+                ]
+            },
+            {
+                id: 3, title: "Many Colors", icon: "🌈",
+                vocab: [
+                    { word: "red", meaning: "màu đỏ", image: "🔴" },
+                    { word: "blue", meaning: "màu xanh dương", image: "🔵" },
+                    { word: "yellow", meaning: "màu vàng", image: "🟡" },
+                    { word: "green", meaning: "màu xanh lá", image: "🟢" },
+                    { word: "orange", meaning: "màu cam", image: "🟠" },
+                    { word: "purple", meaning: "màu tím", image: "🟣" },
+                    { word: "pink", meaning: "màu hồng", image: "🌸" },
+                    { word: "black", meaning: "màu đen", image: "⚫" },
+                    { word: "white", meaning: "màu trắng", image: "⚪" },
+                    { word: "brown", meaning: "màu nâu", image: "🟤" }
+                ],
+                sentences: [
+                    { text: "What color is it?", meaning: "Nó màu gì?", image: "🌈" },
+                    { text: "It’s red.", meaning: "Nó màu đỏ.", image: "🔴" },
+                    { text: "It’s a blue ball.", meaning: "Đó là một quả bóng xanh.", image: "🔵⚽" }
+                ]
+            },
+            {
+                id: 4, title: "Counting", icon: "🔢",
+                vocab: [
+                    { word: "one", meaning: "số một", image: "1️⃣" },
+                    { word: "two", meaning: "số hai", image: "2️⃣" },
+                    { word: "three", meaning: "số ba", image: "3️⃣" },
+                    { word: "four", meaning: "số bốn", image: "4️⃣" },
+                    { word: "five", meaning: "số năm", image: "5️⃣" },
+                    { word: "six", meaning: "số sáu", image: "6️⃣" },
+                    { word: "seven", meaning: "số bảy", image: "7️⃣" },
+                    { word: "eight", meaning: "số tám", image: "8️⃣" },
+                    { word: "nine", meaning: "số chín", image: "9️⃣" },
+                    { word: "ten", meaning: "số mười", image: "🔟" }
+                ],
+                sentences: [
+                    { text: "How many?", meaning: "Có bao nhiêu?", image: "❓" },
+                    { text: "Three balls.", meaning: "Ba quả bóng.", image: "⚽⚽⚽" }
+                ]
+            },
+            {
+                id: 5, title: "Animals", icon: "🐶",
+                vocab: [
+                    { word: "dog", meaning: "con chó", image: "🐶" },
+                    { word: "cat", meaning: "con mèo", image: "🐱" },
+                    { word: "bird", meaning: "con chim", image: "🐦" },
+                    { word: "fish", meaning: "con cá", image: "🐟" },
+                    { word: "rabbit", meaning: "con thỏ", image: "🐰" },
+                    { word: "turtle", meaning: "con rùa", image: "🐢" },
+                    { word: "duck", meaning: "con vịt", image: "🦆" },
+                    { word: "frog", meaning: "con ếch", image: "🐸" }
+                ],
+                sentences: [
+                    { text: "It’s a dog.", meaning: "Đó là một con chó.", image: "🐶" },
+                    { text: "Is it a cat?", meaning: "Đó có phải là một con mèo không?", image: "🐱" },
+                    { text: "Yes, it is.", meaning: "Đúng vậy.", image: "✅" },
+                    { text: "No, it isn’t.", meaning: "Không phải.", image: "❌" }
+                ]
+            },
+            {
+                id: 6, title: "Lunch", icon: "🍕",
+                vocab: [
+                    { word: "sandwich", meaning: "bánh mì kẹp", image: "🥪" },
+                    { word: "pizza", meaning: "bánh pizza", image: "🍕" },
+                    { word: "rice", meaning: "cơm", image: "🍚" },
+                    { word: "chicken", meaning: "thịt gà", image: "🍗" },
+                    { word: "egg", meaning: "quả trứng", image: "🥚" },
+                    { word: "apple", meaning: "quả táo", image: "🍎" },
+                    { word: "banana", meaning: "quả chuối", image: "🍌" },
+                    { word: "milk", meaning: "sữa", image: "🥛" },
+                    { word: "juice", meaning: "nước ép", image: "🧃" },
+                    { word: "water", meaning: "nước lọc", image: "💧" }
+                ],
+                sentences: [
+                    { text: "I like pizza.", meaning: "Em thích pizza.", image: "🍕" },
+                    { text: "Do you like milk?", meaning: "Bạn có thích sữa không?", image: "🥛" },
+                    { text: "Yes, I do.", meaning: "Có, mình thích.", image: "✅" },
+                    { text: "No, I don’t.", meaning: "Không, mình không thích.", image: "❌" }
+                ]
+            },
+            {
+                id: 7, title: "Things to Do", icon: "🏃",
+                vocab: [
+                    { word: "run", meaning: "chạy", image: "🏃" },
+                    { word: "jump", meaning: "nhảy", image: "🤸" },
+                    { word: "swim", meaning: "bơi", image: "🏊" },
+                    { word: "dance", meaning: "nhảy múa", image: "💃" },
+                    { word: "sing", meaning: "hát", image: "🎤" },
+                    { word: "read", meaning: "đọc", image: "📖" },
+                    { word: "write", meaning: "viết", image: "✍️" },
+                    { word: "draw", meaning: "vẽ", image: "🎨" }
+                ],
+                sentences: [
+                    { text: "I can run.", meaning: "Em có thể chạy.", image: "🏃" },
+                    { text: "Can you swim?", meaning: "Bạn có biết bơi không?", image: "🏊" },
+                    { text: "Yes, I can.", meaning: "Có, mình có thể.", image: "✅" },
+                    { text: "No, I can’t.", meaning: "Không, mình không thể.", image: "❌" }
+                ]
+            },
+            {
+                id: 8, title: "My Body", icon: "👀",
+                vocab: [
+                    { word: "head", meaning: "cái đầu", image: "🙂" },
+                    { word: "eyes", meaning: "đôi mắt", image: "👀" },
+                    { word: "ears", meaning: "đôi tai", image: "👂" },
+                    { word: "nose", meaning: "cái mũi", image: "👃" },
+                    { word: "mouth", meaning: "cái miệng", image: "👄" },
+                    { word: "hands", meaning: "đôi bàn tay", image: "🖐️" },
+                    { word: "arms", meaning: "cánh tay", image: "💪" },
+                    { word: "legs", meaning: "đôi chân", image: "🦵" },
+                    { word: "feet", meaning: "bàn chân", image: "🦶" }
+                ],
+                sentences: [
+                    { text: "This is my head.", meaning: "Đây là đầu của em.", image: "🙂" },
+                    { text: "These are my eyes.", meaning: "Đây là đôi mắt của em.", image: "👀" },
+                    { text: "Touch your nose.", meaning: "Hãy chạm vào mũi của bạn.", image: "👃" }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. HELPER FUNCTIONS
+        // ==========================================
+        
+        // Text-to-Speech (Đã tối ưu để bắt buộc chọn giọng Anh - Mỹ)
+        const speakText = (text) => {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9; // Slightly slower for kids
+                
+                // Lấy danh sách giọng đọc và ép chọn giọng Anh - Mỹ (US English)
+                const voices = window.speechSynthesis.getVoices();
+                // Ưu tiên các giọng có chữ "Google", "US" hoặc "American" trong tên
+                const usVoice = voices.find(voice => 
+                    voice.lang === 'en-US' && (voice.name.includes('Google') || voice.name.includes('US') || voice.name.includes('American'))
+                ) || voices.find(voice => voice.lang.startsWith('en-US'));
+
+                if (usVoice) {
+                    utterance.voice = usVoice;
+                }
+
+                window.speechSynthesis.speak(utterance);
+            }
+        };
+
+        // Generate Quiz Questions for a Unit
+        const generateQuestions = (unit) => {
+            let questions = [];
+            const v = unit.vocab;
+            const s = unit.sentences;
+
+            // Helper to get random choices
+            const getRandomChoices = (correctArr, sourceArr, key, count = 4) => {
+                let choices = [...correctArr];
+                let shuffledSource = [...sourceArr].sort(() => 0.5 - Math.random());
+                for (let item of shuffledSource) {
+                    if (choices.length >= count) break;
+                    if (!choices.find(c => c[key] === item[key])) {
+                        choices.push(item);
+                    }
+                }
+                return choices.sort(() => 0.5 - Math.random());
+            };
+
+            // Level 1: Recognize (1-8) - MCQ Images -> Word
+            for (let i = 0; i < 8; i++) {
+                const target = v[i % v.length];
+                const choices = getRandomChoices([target], v, 'word');
+                questions.push({
+                    id: `q_${i}`,
+                    level: 'Recognize',
+                    type: 'mcq',
+                    prompt: "Choose the correct word:",
+                    image: target.image,
+                    options: choices.map(c => c.word),
+                    correctAnswer: target.word,
+                    audioText: target.word
+                });
+            }
+
+            // Level 2: Understand (9-15) - Translation/Matching
+            for (let i = 8; i < 15; i++) {
+                if (i % 2 === 0) {
+                    // Vi -> En MCQ
+                    const target = v[i % v.length];
+                    const choices = getRandomChoices([target], v, 'word');
+                    questions.push({
+                        id: `q_${i}`,
+                        level: 'Understand',
+                        type: 'mcq',
+                        prompt: `What is "${target.meaning}" in English?`,
+                        options: choices.map(c => c.word),
+                        correctAnswer: target.word
+                    });
+                } else {
+                    // Fill in the blank (Simplified to input for exact match)
+                    const target = v[i % v.length];
+                    questions.push({
+                        id: `q_${i}`,
+                        level: 'Understand',
+                        type: 'fill',
+                        prompt: "Type the word for:",
+                        image: target.image,
+                        correctAnswer: target.word
+                    });
+                }
+            }
+
+            // Level 3: Apply (16-20) - Sentences & Speaking
+            for (let i = 15; i < 20; i++) {
+                if (i < 18 && s.length > 0) {
+                    // Sentence translation
+                    const target = s[i % s.length];
+                    const choices = getRandomChoices([target], s, 'text');
+                    // Fallback if not enough sentences
+                    while(choices.length < 3 && v.length > 0) {
+                        choices.push({text: `I like ${v[Math.floor(Math.random()*v.length)].word}.`});
+                    }
+                    questions.push({
+                        id: `q_${i}`,
+                        level: 'Apply',
+                        type: 'mcq',
+                        prompt: `Match the sentence: "${target.meaning}"`,
+                        image: target.image,
+                        options: choices.map(c => c.text),
+                        correctAnswer: target.text
+                    });
+                } else {
+                    // Speaking task
+                    const target = (i % 2 === 0 && s.length > 0) ? s[0] : v[0];
+                    questions.push({
+                        id: `q_${i}`,
+                        level: 'Apply',
+                        type: 'speak',
+                        prompt: "Say this aloud:",
+                        image: target.image,
+                        textToSpeak: target.text || target.word,
+                        correctAnswer: "spoken" // Handled by UI
+                    });
+                }
+            }
+
+            return questions;
+        };
+
+        // ==========================================
+        // 3. REACT COMPONENTS
+        // ==========================================
+
+        const { useState, useEffect, useRef } = React;
+
+        // --- Shared Components ---
+
+        const AudioControls = ({ textToRead, hideCheck, onTranscript }) => {
+            const [recordingState, setRecordingState] = useState('idle'); // idle, recording, recorded
+            const [feedback, setFeedback] = useState(null); // { type: 'success'|'error', text: '' }
+            const [transcript, setTranscript] = useState('');
+            const recognitionRef = useRef(null);
+            const onTranscriptRef = useRef(onTranscript);
+
+            useEffect(() => {
+                onTranscriptRef.current = onTranscript;
+            }, [onTranscript]);
+
+            useEffect(() => {
+                // Cài đặt Web Speech API để nhận diện giọng nói
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (SpeechRecognition) {
+                    recognitionRef.current = new SpeechRecognition();
+                    recognitionRef.current.continuous = false;
+                    recognitionRef.current.interimResults = false;
+                    recognitionRef.current.lang = 'en-US';
+
+                    recognitionRef.current.onresult = (event) => {
+                        const currentTranscript = event.results[0][0].transcript;
+                        setTranscript(currentTranscript);
+                        setRecordingState('recorded');
+                        if (onTranscriptRef.current) onTranscriptRef.current(currentTranscript);
+                        setFeedback({ type: 'success', text: 'Đã nghe xong! Bấm Check để kiểm tra nhé. 🎤' });
+                    };
+
+                    recognitionRef.current.onerror = (event) => {
+                        console.error("Lỗi nhận diện giọng nói", event.error);
+                        setRecordingState('idle');
+                        setFeedback({ type: 'error', text: 'Không nghe được âm thanh hoặc chưa cấp quyền Mic! ❌' });
+                    };
+
+                    recognitionRef.current.onend = () => {
+                        setRecordingState(prev => prev === 'recording' ? 'idle' : prev);
+                    };
+                }
+            }, []);
+
+            const handleListen = () => {
+                speakText(textToRead);
+            };
+
+            const handleRecord = () => {
+                if (!recognitionRef.current) {
+                    setFeedback({ type: 'error', text: 'Trình duyệt không hỗ trợ. Bạn hãy dùng Google Chrome nhé! 🌐' });
+                    return;
+                }
+
+                if (recordingState === 'recording') {
+                    recognitionRef.current.stop();
+                    setRecordingState('idle');
+                } else {
+                    setTranscript('');
+                    if (onTranscriptRef.current) onTranscriptRef.current('');
+                    try {
+                        recognitionRef.current.start();
+                        setRecordingState('recording');
+                        setFeedback({ type: 'success', text: 'Đang nghe... Con hãy đọc to nhé! 🔴' });
+                    } catch (e) {
+                        setRecordingState('idle');
+                        setFeedback({ type: 'error', text: 'Có lỗi khi bật Microphone.' });
+                    }
+                }
+            };
+
+            const handleCheckInternal = () => {
+                if (recordingState === 'recording') {
+                    setFeedback({ type: 'error', text: 'Đang ghi âm, con đợi một chút nhé! 🎙️' });
+                    return;
+                }
+                if (!transcript) {
+                    setFeedback({ type: 'error', text: 'Con chưa ghi âm! Hãy bấm Record nhé. 🎙️' });
+                    return;
+                }
+
+                // Logic kiểm tra lỗi phát âm
+                const cleanExpected = textToRead.toLowerCase().replace(/[^\w\s]/gi, '');
+                const cleanActual = transcript.toLowerCase().replace(/[^\w\s]/gi, '');
+
+                if (cleanExpected === cleanActual) {
+                    setFeedback({ type: 'success', text: 'Chính xác! Phát âm rất tốt! 🏆✨' });
+                } else {
+                    const expectedWords = cleanExpected.split(' ');
+                    const actualWords = cleanActual.split(' ');
+                    const missedWords = expectedWords.filter(w => !actualWords.includes(w));
+
+                    if (missedWords.length > 0) {
+                        setFeedback({ type: 'error', text: `Chưa chuẩn rồi! Máy nghe thành: "${transcript}". Chú ý đọc rõ từ: ${missedWords.join(', ')} 🎧` });
+                    } else {
+                        setFeedback({ type: 'error', text: `Gần đúng rồi! Máy nghe thành: "${transcript}". Con hãy nghe lại và thử lại nhé! 🎧` });
+                    }
+                }
+            };
+
+            return (
+                <div className="audio-controls">
+                    <button className="btn btn-primary btn-icon-small" onClick={handleListen}>
+                        🔊 Listen
+                    </button>
+                    <button 
+                        className={`btn btn-icon-small ${recordingState === 'recording' ? 'btn-error recording-glow' : 'btn-accent'}`} 
+                        onClick={handleRecord}
+                        style={recordingState === 'recording' ? {backgroundColor: '#EF4444'} : {}}
+                    >
+                        {recordingState === 'recording' ? '⏹ Stop' : '🎙️ Record'}
+                    </button>
+                    {!hideCheck && (
+                        <button className="btn btn-success btn-icon-small" onClick={handleCheckInternal}>
+                            ✅ Check
+                        </button>
+                    )}
+                    
+                    {feedback && (
+                        <div className={`feedback-toast ${feedback.type === 'error' ? 'toast-error' : 'toast-success'}`}>
+                            {feedback.text}
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // --- Main Views ---
+
+        const HomePage = ({ onSelectUnit }) => {
+            return (
+                <div className="container text-center">
+                    <h1 className="title-main">Everybody Up Starter Review</h1>
+                    <p className="subtitle">Learn English with fun! 🎈</p>
+                    
+                    <button className="btn btn-massive" onClick={() => onSelectUnit(unitsData[0].id, 'review')}>
+                        START LEARNING NOW 🚀
+                    </button>
+
+                    <div className="grid-home">
+                        {unitsData.map(unit => (
+                            <div key={unit.id} className="card">
+                                <div className="emoji-huge">{unit.icon}</div>
+                                <h2 className="text-en">Unit {unit.id}</h2>
+                                <h3 className="text-en" style={{fontSize: '1.5rem', marginBottom: '15px'}}>{unit.title}</h3>
+                                
+                                <p className="text-vi">
+                                    Preview: {unit.vocab[0]?.word}, {unit.vocab[1]?.word}...
+                                </p>
+                                
+                                <div style={{display: 'flex', gap: '10px', marginTop: '15px', width: '100%', justifyContent: 'center'}}>
+                                    <button className="btn btn-primary" onClick={() => onSelectUnit(unit.id, 'review')}>
+                                        📖 Review
+                                    </button>
+                                    <button className="btn btn-secondary" onClick={() => onSelectUnit(unit.id, 'quiz')}>
+                                        🎮 Start Quiz
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        const UnitReviewPage = ({ unitId, onBack, onStartQuiz }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            
+            return (
+                <div className="container">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back Home</button>
+                        <h2 className="title-main" style={{fontSize: '2rem', margin: 0}}>Unit {unit.id}: {unit.title}</h2>
+                        <button className="btn btn-accent" onClick={() => onStartQuiz(unit.id)}>🎮 Go to Quiz</button>
+                    </div>
+
+                    <div className="text-center">
+                        <h3 className="section-title">Vocabulary Review 📄</h3>
+                    </div>
+                    
+                    <div className="grid-cards">
+                        {unit.vocab.map((v, idx) => (
+                            <div key={idx} className="card">
+                                <div className="emoji-huge">{v.image}</div>
+                                <div className="text-en">{v.word}</div>
+                                <div className="text-vi">{v.meaning}</div>
+                                <AudioControls textToRead={v.word} />
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="text-center">
+                        <h3 className="section-title">Sentence Practice 🗣️</h3>
+                    </div>
+                    
+                    <div className="grid-cards" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))'}}>
+                        {unit.sentences.map((s, idx) => (
+                            <div key={idx} className="card">
+                                <div className="emoji-large">{s.image}</div>
+                                <div className="text-en" style={{fontSize: '1.5rem'}}>{s.text}</div>
+                                <div className="text-vi">{s.meaning}</div>
+                                <AudioControls textToRead={s.text} />
+                            </div>
+                        ))}
+                    </div>
+                    
+                    <div className="text-center" style={{marginTop: '40px', paddingBottom: '40px'}}>
+                        <button className="btn btn-massive" onClick={() => onStartQuiz(unit.id)}>
+                            Ready? Start Quiz! 🏆
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        const QuizPage = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [score, setScore] = useState(0);
+            const [isFinished, setIsFinished] = useState(false);
+            const [selectedAnswer, setSelectedAnswer] = useState('');
+            const [feedback, setFeedback] = useState(null); // {isCorrect: bool, text: string}
+            
+            // For fill in blank
+            const [inputValue, setInputValue] = useState('');
+
+            useEffect(() => {
+                setQuestions(generateQuestions(unit));
+            }, [unitId]);
+
+            if (questions.length === 0) return <div>Loading...</div>;
+
+            const q = questions[currentIndex];
+            const progress = ((currentIndex) / questions.length) * 100;
+
+            const handleCheck = () => {
+                let isCorrect = false;
+                let checkFeedback = '';
+
+                if (q.type === 'mcq') {
+                    isCorrect = selectedAnswer === q.correctAnswer;
+                    checkFeedback = isCorrect ? "Correct! 🎉" : `Oops! Correct answer is: ${q.correctAnswer}`;
+                } else if (q.type === 'fill') {
+                    isCorrect = inputValue.toLowerCase().trim() === q.correctAnswer.toLowerCase();
+                    checkFeedback = isCorrect ? "Correct! 🎉" : `Oops! Correct answer is: ${q.correctAnswer}`;
+                } else if (q.type === 'speak') {
+                    if (!inputValue) {
+                        setFeedback({ isCorrect: false, text: "Bạn chưa ghi âm! Hãy bấm Record nhé. 🎙️" });
+                        return;
+                    }
+                    const cleanExpected = q.textToSpeak.toLowerCase().replace(/[^\w\s]/gi, '');
+                    const cleanActual = inputValue.toLowerCase().replace(/[^\w\s]/gi, '');
+                    
+                    if (cleanExpected === cleanActual) {
+                        isCorrect = true;
+                        checkFeedback = "Chính xác! Phát âm rất tốt! 🏆✨";
+                    } else {
+                        isCorrect = false;
+                        const expectedWords = cleanExpected.split(' ');
+                        const actualWords = cleanActual.split(' ');
+                        const missedWords = expectedWords.filter(w => !actualWords.includes(w));
+                        
+                        if (missedWords.length > 0) {
+                            checkFeedback = `Chưa chuẩn. Máy nghe thành: "${inputValue}". Chú ý đọc rõ từ: ${missedWords.join(', ')} 🎧`;
+                        } else {
+                            checkFeedback = `Gần đúng rồi! Máy nghe thành: "${inputValue}". 🎧`;
+                        }
+                    }
+                }
+
+                setFeedback({ isCorrect, text: checkFeedback });
+                if (isCorrect) setScore(score + 1);
+            };
+
+            const handleNext = () => {
+                setFeedback(null);
+                setSelectedAnswer('');
+                setInputValue('');
+                if (currentIndex < questions.length - 1) {
+                    setCurrentIndex(currentIndex + 1);
+                } else {
+                    setIsFinished(true);
+                }
+            };
+
+            if (isFinished) {
+                const stars = score > 15 ? 3 : score > 10 ? 2 : 1;
+                let message = "Keep Practicing! 💪";
+                if (score === 20) message = "Perfect! Excellent! 🏆✨";
+                else if (score >= 15) message = "Great Job! ⭐⭐";
+
+                return (
+                    <div className="container text-center" style={{paddingTop: '50px'}}>
+                        <h2 className="title-main">Quiz Finished!</h2>
+                        <div className="emoji-huge" style={{fontSize: '6rem'}}>
+                            {stars === 3 ? '🏆' : stars === 2 ? '⭐' : '🎯'}
+                        </div>
+                        <h3 className="subtitle" style={{fontSize: '2.5rem'}}>{message}</h3>
+                        <p className="text-en">Your Score: {score} / 20</p>
+                        
+                        <div style={{marginTop: '30px', display: 'flex', gap: '20px', justifyContent: 'center'}}>
+                            <button className="btn btn-primary" onClick={() => {
+                                setQuestions(generateQuestions(unit));
+                                setCurrentIndex(0);
+                                setScore(0);
+                                setIsFinished(false);
+                            }}>🔄 Play Again</button>
+                            <button className="btn btn-secondary" onClick={onBack}>🏠 Back Home</button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary btn-icon-small" onClick={onBack}>⬅️ Back</button>
+                        <div style={{fontWeight: 'bold', color: 'var(--text-main)'}}>
+                            Level: <span style={{color: 'var(--dark-pink)'}}>{q.level}</span>
+                        </div>
+                        <div style={{fontWeight: 'bold'}}>Question {currentIndex + 1}/20</div>
+                    </div>
+
+                    <div className="progress-bar-container">
+                        <div className="progress-bar" style={{width: `${progress}%`}}></div>
+                    </div>
+
+                    <div className="card quiz-card">
+                        <h3 className="text-vi" style={{fontSize: '1.5rem', color: 'var(--dark-yellow)'}}>{q.prompt}</h3>
+                        
+                        {q.image && <div className="emoji-huge">{q.image}</div>}
+                        {q.type === 'speak' && <div className="text-en" style={{fontSize: '2.5rem', margin: '20px 0'}}>{q.textToSpeak}</div>}
+
+                        {/* Rendering different input types */}
+                        {q.type === 'mcq' && (
+                            <div className="options-grid">
+                                {q.options.map((opt, idx) => (
+                                    <button 
+                                        key={idx}
+                                        className={`btn option-btn ${selectedAnswer === opt ? 'selected' : ''}`}
+                                        onClick={() => !feedback && setSelectedAnswer(opt)}
+                                        disabled={!!feedback}
+                                    >
+                                        {opt}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+
+                        {q.type === 'fill' && (
+                            <div style={{marginTop: '20px'}}>
+                                <input 
+                                    type="text" 
+                                    className="input-box" 
+                                    placeholder="Type here..."
+                                    value={inputValue}
+                                    onChange={(e) => setInputValue(e.target.value)}
+                                    disabled={!!feedback}
+                                />
+                            </div>
+                        )}
+
+                        {q.type === 'speak' && (
+                            <div style={{marginTop: '20px'}}>
+                                <AudioControls 
+                                    key={`audio_${q.id}`}
+                                    textToRead={q.textToSpeak} 
+                                    hideCheck={true}
+                                    onTranscript={(text) => setInputValue(text)}
+                                />
+                                <p className="text-vi" style={{marginTop:'10px'}}>Hãy bấm Record để đọc to, sau đó bấm Check Answer nhé!</p>
+                            </div>
+                        )}
+
+                        {/* Controls */}
+                        <div style={{marginTop: '30px', minHeight: '60px'}}>
+                            {!feedback ? (
+                                <button 
+                                    className="btn btn-primary" 
+                                    style={{fontSize: '1.3rem', padding: '15px 40px'}}
+                                    onClick={handleCheck}
+                                    disabled={
+                                        (q.type === 'mcq' && !selectedAnswer) || 
+                                        (q.type === 'fill' && !inputValue)
+                                    }
+                                >
+                                    ✅ Check Answer
+                                </button>
+                            ) : (
+                                <div>
+                                    <div className={`text-en ${feedback.isCorrect ? 'text-success' : 'text-error'}`} 
+                                         style={{color: feedback.isCorrect ? 'var(--success)' : 'var(--error)', marginBottom: '15px'}}>
+                                        {feedback.text}
+                                    </div>
+                                    <button className="btn btn-accent" onClick={handleNext} style={{fontSize: '1.2rem'}}>
+                                        Next Question ➡️
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- Main App Component ---
+        const App = () => {
+            // view can be: 'home', 'review', 'quiz'
+            const [currentView, setCurrentView] = useState('home');
+            const [activeUnitId, setActiveUnitId] = useState(null);
+
+            const handleSelectUnit = (id, viewType) => {
+                setActiveUnitId(id);
+                setCurrentView(viewType);
+                window.scrollTo(0, 0);
+            };
+
+            const handleBackHome = () => {
+                setCurrentView('home');
+                setActiveUnitId(null);
+                window.scrollTo(0, 0);
+            };
+
+            return (
+                <div>
+                    {currentView === 'home' && (
+                        <HomePage onSelectUnit={handleSelectUnit} />
+                    )}
+                    {currentView === 'review' && activeUnitId && (
+                        <UnitReviewPage 
+                            unitId={activeUnitId} 
+                            onBack={handleBackHome}
+                            onStartQuiz={(id) => handleSelectUnit(id, 'quiz')}
+                        />
+                    )}
+                    {currentView === 'quiz' && activeUnitId && (
+                        <QuizPage 
+                            unitId={activeUnitId} 
+                            onBack={handleBackHome}
+                        />
+                    )}
+                </div>
+            );
+        };
+
+        // Render App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
